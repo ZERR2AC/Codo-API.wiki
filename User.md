@@ -4,20 +4,66 @@
 
 ### POST
 
+For user register.
+
 #### parameter
 
 - username
 - password
 
-#### return
+#### return type
 
 ```json
 {
   "ret": 0,
-  "msg": "ok!"
+  "msg": "ok."
+}
+```
+
+```json
+{
+  "ret": 1,
+  "msg": "username has benn used."
 }
 ```
 
 ## `/api/user/login`
 
+### POST
+
+For user login.
+
+#### parameter
+
+- username
+- password
+
+#### return type
+
+```json
+{
+  "ret": 0,
+  "msg": "ok.",
+  "user_id": 1,
+  "token": "21ae262d74c3e0b2294799eaeff8cf77"
+}
+```
+
+```json
+{
+  "ret": 1,
+  "msg": "username and password missmatch."
+}
+```
+
 ## `/api/user`
+
+### GET
+
+TBD.
+
+### POST
+
+Update personal information.
+
+TBD.
