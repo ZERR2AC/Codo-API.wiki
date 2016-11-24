@@ -24,8 +24,28 @@ new channel
 #### parameter
 
 - token
-- channel name
+- name
 
+#### return type
+
+```json
+{
+    "ret":1,
+    "msg":"channel name has benn used."
+}
+```
+
+```json
+{
+    "channel": {
+        "id": "9",
+        "name": "SDCS",
+        "type": "1"
+    },
+    "ret": 0,
+    "msg": "ok"
+}
+```
 
 ## `/api/channel/{id}`
 
