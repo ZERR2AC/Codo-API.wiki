@@ -17,6 +17,42 @@ return all channel
 
 - token
 
+#### return type
+
+```json
+{
+    "channels": [
+        {
+            "id": 1,
+            "type": 0,
+            "name": "SDCS"
+        },
+        {
+            "id": 10,
+            "type": 0,
+            "name": "SMIE"
+        },
+        {
+            "id": 11,
+            "type": 0,
+            "name": "CC"
+        },
+        {
+            "id": 12,
+            "type": 0,
+            "name": "WSN"
+        },
+        {
+            "id": 13,
+            "type": 0,
+            "name": "Web"
+        }
+    ],
+    "ret": 0,
+    "msg": "ok."
+}
+```
+
 ### POST
 
 new channel
