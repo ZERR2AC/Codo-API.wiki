@@ -1,5 +1,3 @@
-# User API
-
 ## `/api/user/register`
 
 ### POST
