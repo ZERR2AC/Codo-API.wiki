@@ -1,5 +1,3 @@
-# Status
-
 ## `/api/status`
 
 ### GET
