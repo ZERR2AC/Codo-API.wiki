@@ -21,37 +21,39 @@ return all channel
 
 ```json
 {
-    "channels": [
-        {
-            "id": 1,
-            "type": 0,
-            "name": "SDCS"
-        },
-        {
-            "id": 10,
-            "type": 0,
-            "name": "SMIE"
-        },
-        {
-            "id": 11,
-            "type": 0,
-            "name": "CC"
-        },
-        {
-            "id": 12,
-            "type": 0,
-            "name": "WSN"
-        },
-        {
-            "id": 13,
-            "type": 0,
-            "name": "Web"
-        }
-    ],
-    "ret": 0,
-    "msg": "ok."
+  "channels": [
+    {
+      "id": 1,
+      "type": 2,
+      "name": "SDCS"
+    },
+    {
+      "id": 10,
+      "type": 0,
+      "name": "SMIE"
+    },
+    {
+      "id": 11,
+      "type": 1,
+      "name": "CC"
+    },
+    {
+      "id": 12,
+      "type": 0,
+      "name": "WSN"
+    },
+    {
+      "id": 13,
+      "type": 0,
+      "name": "Web"
+    }
+  ],
+  "ret": 0,
+  "msg": "ok."
 }
 ```
+
+**type: UNSUBSCRIBE = 0, CREATER = 1, SUBSCRIBE = 2**
 
 ### POST
 
@@ -92,3 +94,24 @@ return all users in the channel
 ### POST
 
 join channel / exit channel
+
+#### parameter
+
+- token
+- action (0 for join and 1 for exit)
+
+#### return type
+
+```json
+{
+  "ret": 20,
+  "msg": "fail"
+}
+```
+
+```json
+{
+  "ret": 0,
+  "msg": "ok"
+}
+```
