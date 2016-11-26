@@ -1,5 +1,3 @@
-## `/api/channel`
-
 This API need token otherwise it will return token invalid error.
 
 ```json
@@ -9,13 +7,15 @@ This API need token otherwise it will return token invalid error.
 }
 ```
 
+## `/api/channel?token={token}`
+
 ### GET
 
 return all channel
 
-#### parameter
+#### optional url parameter
 
-- token
+- type: UNSUBSCRIBE = 0, CREATER = 1, SUBSCRIBE = 2
 
 #### return type
 
@@ -53,15 +53,12 @@ return all channel
 }
 ```
 
-**type: UNSUBSCRIBE = 0, CREATER = 1, SUBSCRIBE = 2**
-
 ### POST
 
 new channel
 
-#### parameter
+#### form url-encoded parameter
 
-- token
 - name
 
 #### return type
@@ -85,7 +82,7 @@ new channel
 }
 ```
 
-## `/api/channel/{id}`
+## `/api/channel/{id}?token={token}`
 
 ### GET
 
@@ -95,9 +92,8 @@ return all users in the channel
 
 join channel / exit channel
 
-#### parameter
+#### form url-encoded parameter
 
-- token
 - action (0 for join and 1 for exit)
 
 #### return type

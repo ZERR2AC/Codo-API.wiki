@@ -4,7 +4,7 @@
 
 For user register.
 
-#### parameter
+#### form url-encoded parameter
 
 - username
 - password
@@ -31,7 +31,7 @@ For user register.
 
 For user login.
 
-#### parameter
+#### form url-encoded parameter
 
 - username
 - password
