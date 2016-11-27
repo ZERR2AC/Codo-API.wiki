@@ -11,7 +11,7 @@ This API need token otherwise it will return token invalid error.
 
 ### GET
 
-all reminders
+user's reminders
 
 #### Python example
 
