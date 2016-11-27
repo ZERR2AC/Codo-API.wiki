@@ -13,6 +13,77 @@ This API need token otherwise it will return token invalid error.
 
 all reminders
 
+#### Python example
+
+```python
+# Install the Python Requests library:
+# `pip install requests`
+
+import requests
+
+
+def send_request():
+    # Get Reminders
+    # GET http://localhost:8080/api/reminder
+
+    try:
+        response = requests.get(
+            url="http://localhost:8080/api/reminder",
+            params={
+                "token": "3290ea5260335da58f5f221cd6302ace",
+            },
+        )
+        print('Response HTTP Status Code: {status_code}'.format(
+            status_code=response.status_code))
+        print('Response HTTP Response Body: {content}'.format(
+            content=response.content))
+    except requests.exceptions.RequestException:
+        print('HTTP Request failed')
+```
+
+#### return type
+
+```json
+{
+  "reminders": [
+    {
+      "channel_id": 1,
+      "title": "WSN Pre",
+      "content": "Google it!",
+      "due": "2015-04-11",
+      "remark": "I have a dream.",
+      "id": 0,
+      "priority": 1,
+      "type": 0,
+      "creater_id": 16,
+      "state": 0
+    },
+    {
+      "title": "CC Lab",
+      "content": "Buy a router.",
+      "due": "2015-04-11",
+      "id": 39,
+      "priority": 1,
+      "type": 1,
+      "creater_id": 16,
+      "state": 0
+    },
+    {
+      "title": "Web Lab",
+      "content": "Visit w3schools.",
+      "due": "2015-04-11",
+      "id": 40,
+      "priority": 1,
+      "type": 1,
+      "creater_id": 16,
+      "state": 0
+    }
+  ],
+  "ret": 0,
+  "msg": "OK."
+}
+```
+
 ### POST
 
 new reminder
