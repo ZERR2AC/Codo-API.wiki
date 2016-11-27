@@ -104,10 +104,13 @@ def send_request():
 
 ```json
 {
+  "token": "1ae6b0279352be65bb1b41b1ebe85e20",
+  "user": {
+    "id": 16,
+    "username": "terry"
+  },
   "ret": 0,
-  "msg": "ok.",
-  "user_id": 1,
-  "token": "21ae262d74c3e0b2294799eaeff8cf77"
+  "msg": "ok"
 }
 ```
 
