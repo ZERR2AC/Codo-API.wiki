@@ -133,9 +133,11 @@ def send_request():
                 "token": "3290ea5260335da58f5f221cd6302ace",
             },
             headers={
-                "Content-Type": "text/plain; charset=utf-8",
+                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
             },
-            data="name=HAHAHAH"
+            data={
+                "name": "HAHAHAH",
+            },
         )
         print('Response HTTP Status Code: {status_code}'.format(
             status_code=response.status_code))
@@ -200,9 +202,11 @@ def send_request():
                 "token": "3290ea5260335da58f5f221cd6302ace",
             },
             headers={
-                "Content-Type": "text/plain; charset=utf-8",
+                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
             },
-            data="action=0"
+            data={
+                "action": "0",
+            },
         )
         print('Response HTTP Status Code: {status_code}'.format(
             status_code=response.status_code))
