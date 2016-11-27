@@ -1,14 +1,14 @@
-## `/api/reminder`
+## `/api/reminder?token={token}`
 
-### GET 
+### GET
 
 all reminders
 
-### POST 
+### POST
 
 new reminder
 
-## `/api/reminder/{id}`
+## `/api/reminder/{id}?token={token}`
 
 ### GET
 
