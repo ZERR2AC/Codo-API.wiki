@@ -175,7 +175,7 @@ def send_request():
 
 reminder information
 
-### PUT
+### POST
 
 update information
 
