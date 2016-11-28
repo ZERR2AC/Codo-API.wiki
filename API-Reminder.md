@@ -177,7 +177,85 @@ reminder information
 
 ### POST
 
-update information
+update reminder
+
+#### form url-encoded parameter
+
+- title (optional)
+- content (optional)
+- due (yyyy-mm-dd hh:mm:ss) (optional)
+- priority: LOW=0, MED=1, HIGH=2 (optional)
+- remark (optional)
+- state: UNDO=0, COMPLETED=1 (optional)
+
+#### Python example
+
+```python
+# Install the Python Requests library:
+# `pip install requests`
+
+import requests
+
+
+def send_request():
+    # Edit Personal Reminder
+    # POST http://localhost:8080/api/reminder/19
+
+    try:
+        response = requests.post(
+            url="http://localhost:8080/api/reminder/19",
+            params={
+                "token": "3290ea5260335da58f5f221cd6302ace",
+            },
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+            },
+            data={
+                "remark": "remark ohyeee!",
+                "state": "1",
+                "title": "Nihao!",
+                "content": "MieMieMie",
+                "due": "2015-4-12 12:00:00",
+                "priority": "3",
+            },
+        )
+        print('Response HTTP Status Code: {status_code}'.format(
+            status_code=response.status_code))
+        print('Response HTTP Response Body: {content}'.format(
+            content=response.content))
+    except requests.exceptions.RequestException:
+        print('HTTP Request failed')
+```
+
+#### return type
+
+```json
+{
+  "ret": 0,
+  "msg": "OK."
+}
+```
+
+```json
+{
+  "ret": -1,
+  "msg": "reminder not found."
+}
+```
+
+```json
+{
+  "ret": 20,
+  "msg": "action fail, mostly parameter error."
+}
+```
+
+```json
+{
+  "ret": 11,
+  "msg": "permission deny."
+}
+```
 
 ### DELETE
 
