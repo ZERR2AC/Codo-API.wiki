@@ -175,6 +175,8 @@ def send_request():
 
 reminder information
 
+*to be done*
+
 ### POST
 
 update reminder
@@ -260,3 +262,5 @@ def send_request():
 ### DELETE
 
 delete reminder
+
+*to be done*

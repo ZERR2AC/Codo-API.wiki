@@ -125,10 +125,10 @@ def send_request():
 
 ### GET
 
-TBD.
+*to be done*
 
 ### POST
 
 Update personal information.
 
-TBD.
+*to be done*

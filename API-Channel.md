@@ -174,6 +174,8 @@ def send_request():
 
 return all users in the channel
 
+*to be done*
+
 ### POST
 
 join channel / exit channel
