@@ -141,14 +141,20 @@ def send_request():
 ```json
 {
   "reminder": {
-    "channel_id": 1,
-    "title": "Hi",
-    "content": "nothing!",
+    "channel": {
+      "id": 1,
+      "type": 1,
+      "name": "SDCS",
+      "last_upate": "2016-11-27 12:23:32.0"
+    },
+    "title": "AI Project",
+    "content": "any problems @TA",
     "due": "2015-4-11 12:00:00",
-    "id": 14,
-    "priority": 1,
+    "id": 25,
+    "priority": 3,
     "type": 0,
-    "creater_id": 16
+    "creater_id": 16,
+    "state": 0
   },
   "ret": 0,
   "msg": "ok."
