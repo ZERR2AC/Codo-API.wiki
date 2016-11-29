@@ -268,45 +268,72 @@ update reminder
 
 **If you are a creator of a private reminder, you can edit all field of your reminder.**
 
-**Any editing of a reminder will update its and its channel's last_update field.**
+**Any editing of a reminder will update its and its channel's `last_update` field.**
 
 #### jQuery example
 
 ```javascript
-# Install the Python Requests library:
-# `pip install requests`
+// Edit Personal Reminder (POST http://localhost:8080/api/reminder/33)
 
-import requests
+jQuery.ajax({
+    url: "http://localhost:8080/api/reminder/33?" + jQuery.param({
+        "token": "3290ea5260335da58f5f221cd6302ace",
+    }),
+    type: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+    contentType: "application/x-www-form-urlencoded",
+    data: {
+        "remark": "remark oh!yeee!",
+        "state": "0",
+        "title": "Nihao!2",
+        "content": "MieMieMie2",
+        "due": "2016-4-12 12:00:00",
+        "priority": "1",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
+```
 
+```javascript
+// Edit Channel Reminder (POST http://localhost:8080/api/reminder/14)
 
-def send_request():
-    # Edit Personal Reminder
-    # POST http://localhost:8080/api/reminder/19
-
-    try:
-        response = requests.post(
-            url="http://localhost:8080/api/reminder/19",
-            params={
-                "token": "3290ea5260335da58f5f221cd6302ace",
-            },
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
-            },
-            data={
-                "remark": "remark ohyeee!",
-                "state": "1",
-                "title": "Nihao!",
-                "content": "MieMieMie",
-                "due": "2015-4-12 12:00:00",
-                "priority": "3",
-            },
-        )
-        print('Response HTTP Status Code: {status_code}'.format(
-            status_code=response.status_code))
-        print('Response HTTP Response Body: {content}'.format(
-            content=response.content))
-    except requests.exceptions.RequestException:
-        print('HTTP Request failed')
+jQuery.ajax({
+    url: "http://localhost:8080/api/reminder/14?" + jQuery.param({
+        "token": "3290ea5260335da58f5f221cd6302ace",
+    }),
+    type: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+    contentType: "application/x-www-form-urlencoded",
+    data: {
+        "title": "Nihao!!",
+        "content": "MieMieMie233",
+        "due": "2019-4-12 12:00:00",
+        "priority": "3",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
 ```
 
 #### return type
