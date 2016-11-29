@@ -264,6 +264,12 @@ update reminder
 - remark (optional)
 - state: UNDO=0, COMPLETED=1 (optional)
 
+**If you are a creator of a public reminder, you can edit title, content, due and priority. Otherwise you can edit remark and state.**
+
+**If you are a creator of a private reminder, you can edit all field of your reminder.**
+
+**Any editing of a reminder will update its and its channel's last_update field.**
+
 #### jQuery example
 
 ```javascript
