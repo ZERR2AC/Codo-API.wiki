@@ -9,36 +9,33 @@ For user register.
 - username
 - password
 
-#### Python example
+#### jQuery example
 
-```python
-# Install the Python Requests library:
-# `pip install requests`
+```javascript
+// Register (POST http://api.sysu.space/api/user/register)
 
-import requests
-
-
-def send_request():
-    # Register
-    # POST http://api.sysu.space/api/user/register
-
-    try:
-        response = requests.post(
-            url="http://api.sysu.space/api/user/register",
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
-            },
-            data={
-                "username": "terryc123321514",
-                "password": "miaomiaomiao",
-            },
-        )
-        print('Response HTTP Status Code: {status_code}'.format(
-            status_code=response.status_code))
-        print('Response HTTP Response Body: {content}'.format(
-            content=response.content))
-    except requests.exceptions.RequestException:
-        print('HTTP Request failed')
+jQuery.ajax({
+    url: "http://api.sysu.space/api/user/register",
+    type: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+    contentType: "application/x-www-form-urlencoded",
+    data: {
+        "username": "terryc123321514",
+        "password": "miaomiaomiao",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
 ```
 
 #### return type
@@ -68,36 +65,33 @@ For user login.
 - username
 - password
 
-#### Python example
+#### jQuery example
 
-```python
-# Install the Python Requests library:
-# `pip install requests`
+```javascript
+// Login (POST http://api.sysu.space/api/user/login)
 
-import requests
-
-
-def send_request():
-    # Login
-    # POST http://api.sysu.space/api/user/login
-
-    try:
-        response = requests.post(
-            url="http://api.sysu.space/api/user/login",
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
-            },
-            data={
-                "username": "terry",
-                "password": "miaomiaomiao",
-            },
-        )
-        print('Response HTTP Status Code: {status_code}'.format(
-            status_code=response.status_code))
-        print('Response HTTP Response Body: {content}'.format(
-            content=response.content))
-    except requests.exceptions.RequestException:
-        print('HTTP Request failed')
+jQuery.ajax({
+    url: "http://api.sysu.space/api/user/login",
+    type: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+    contentType: "application/x-www-form-urlencoded",
+    data: {
+        "username": "terry",
+        "password": "miaomiaomiao",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
 ```
 
 #### return type
