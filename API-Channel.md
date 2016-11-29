@@ -17,33 +17,32 @@ return all channel
 
 - type: UNSUBSCRIBE = 0, CREATER = 1, SUBSCRIBE = 2
 
-#### Python example
+#### jQuery example
 
-```python
-# Install the Python Requests library:
-# `pip install requests`
+```javascript
+// Get Channels (GET http://localhost:8080/api/channel)
 
-import requests
-
-
-def send_request():
-    # Get Channels
-    # GET http://api.sysu.space/api/channel
-
-    try:
-        response = requests.get(
-            url="http://api.sysu.space/api/channel",
-            params={
-                "token": "3290ea5260335da58f5f221cd6302ace",
-                "type": "1",
-            },
-        )
-        print('Response HTTP Status Code: {status_code}'.format(
-            status_code=response.status_code))
-        print('Response HTTP Response Body: {content}'.format(
-            content=response.content))
-    except requests.exceptions.RequestException:
-        print('HTTP Request failed')
+jQuery.ajax({
+    url: "http://localhost:8080/api/channel",
+    type: "GET",
+    data: {
+        "token": "3290ea5260335da58f5f221cd6302ace",
+        "type": "1",
+    },
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
 ```
 
 #### return type
@@ -53,51 +52,21 @@ def send_request():
   "channels": [
     {
       "id": 1,
-      "type": 0,
+      "type": 1,
       "name": "SDCS",
-      "last_upate": "2016-11-27 12:23:32.0"
+      "last_upate": "2016-11-30 02:03:34.0"
     },
     {
-      "id": 32,
+      "id": 77,
       "type": 1,
-      "name": "233 Miao",
-      "last_upate": "2016-11-27 01:06:15.0"
+      "name": "Travel to Chongqin",
+      "last_upate": "2016-11-28 00:00:00.0"
     },
     {
-      "id": 31,
+      "id": 70,
       "type": 1,
-      "name": "2333",
-      "last_upate": "2016-11-27 01:04:12.0"
-    },
-    {
-      "id": 10,
-      "type": 0,
-      "name": "SMIE",
-      "last_upate": "2016-11-27 00:00:00.0"
-    },
-    {
-      "id": 11,
-      "type": 0,
-      "name": "CC",
-      "last_upate": "2016-11-27 00:00:00.0"
-    },
-    {
-      "id": 12,
-      "type": 0,
-      "name": "WSN",
-      "last_upate": "2016-11-27 00:00:00.0"
-    },
-    {
-      "id": 13,
-      "type": 0,
-      "name": "Web",
-      "last_upate": "2016-11-27 00:00:00.0"
-    },
-    {
-      "id": 14,
-      "type": 1,
-      "name": "WSN Pre",
-      "last_upate": "2016-11-27 00:00:00.0"
+      "name": "HAHAHAH",
+      "last_upate": "2016-11-27 05:23:46.0"
     }
   ],
   "ret": 0,
@@ -113,38 +82,34 @@ new channel
 
 - name
 
-#### Python example
+#### jQuery example
 
-```python
-# Install the Python Requests library:
-# `pip install requests`
+```javascript
+// New Channel (POST http://localhost:8080/api/channel)
 
-import requests
-
-
-def send_request():
-    # New Channel
-    # POST http://api.sysu.space/api/channel
-
-    try:
-        response = requests.post(
-            url="http://api.sysu.space/api/channel",
-            params={
-                "token": "3290ea5260335da58f5f221cd6302ace",
-            },
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
-            },
-            data={
-                "name": "HAHAHAH",
-            },
-        )
-        print('Response HTTP Status Code: {status_code}'.format(
-            status_code=response.status_code))
-        print('Response HTTP Response Body: {content}'.format(
-            content=response.content))
-    except requests.exceptions.RequestException:
-        print('HTTP Request failed')
+jQuery.ajax({
+    url: "http://localhost:8080/api/channel?" + jQuery.param({
+        "token": "3290ea5260335da58f5f221cd6302ace",
+    }),
+    type: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+    contentType: "application/x-www-form-urlencoded",
+    data: {
+        "name": "HAHAHAH",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
 ```
 
 #### return type
@@ -184,38 +149,34 @@ join channel / exit channel
 
 - action (0 for join and 1 for exit)
 
-#### Python example
+#### jQuery example
 
-```python
-# Install the Python Requests library:
-# `pip install requests`
+```javascript
+// Join Channel (POST http://api.sysu.space/api/channel/81)
 
-import requests
-
-
-def send_request():
-    # Join Channel
-    # POST http://api.sysu.space/api/channel/1
-
-    try:
-        response = requests.post(
-            url="http://api.sysu.space/api/channel/1",
-            params={
-                "token": "3290ea5260335da58f5f221cd6302ace",
-            },
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
-            },
-            data={
-                "action": "0",
-            },
-        )
-        print('Response HTTP Status Code: {status_code}'.format(
-            status_code=response.status_code))
-        print('Response HTTP Response Body: {content}'.format(
-            content=response.content))
-    except requests.exceptions.RequestException:
-        print('HTTP Request failed')
+jQuery.ajax({
+    url: "http://api.sysu.space/api/channel/81?" + jQuery.param({
+        "token": "3290ea5260335da58f5f221cd6302ace",
+    }),
+    type: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+    contentType: "application/x-www-form-urlencoded",
+    data: {
+        "action": "0",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
 ```
 
 #### return type

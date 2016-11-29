@@ -11,34 +11,30 @@ This API need token otherwise it will return token invalid error.
 
 ### GET
 
-user's reminders
+user's reminders sorted by last update
 
-#### Python example
+#### jQuery example
 
-```python
-# Install the Python Requests library:
-# `pip install requests`
+```javascript
+// Get Reminders (GET http://localhost:8080/api/reminder)
 
-import requests
-
-
-def send_request():
-    # Get Reminders
-    # GET http://localhost:8080/api/reminder
-
-    try:
-        response = requests.get(
-            url="http://localhost:8080/api/reminder",
-            params={
-                "token": "3290ea5260335da58f5f221cd6302ace",
-            },
-        )
-        print('Response HTTP Status Code: {status_code}'.format(
-            status_code=response.status_code))
-        print('Response HTTP Response Body: {content}'.format(
-            content=response.content))
-    except requests.exceptions.RequestException:
-        print('HTTP Request failed')
+jQuery.ajax({
+    url: "http://localhost:8080/api/reminder",
+    type: "GET",
+    data: {
+        "token": "3290ea5260335da58f5f221cd6302ace",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
 ```
 
 #### return type
@@ -47,12 +43,36 @@ def send_request():
 {
   "reminders": [
     {
-      "channel_id": 1,
+      "channel": {
+        "id": 1,
+        "type": 1,
+        "name": "SDCS",
+        "last_upate": "2016-11-30 02:03:34.0"
+      },
+      "title": "AI Project",
+      "content": "any problems @TA",
+      "due": "2015-04-11 12:00:00.0",
+      "remark": "",
+      "last_update": "2016-11-30 12:06:05.0",
+      "id": 34,
+      "priority": 3,
+      "type": 0,
+      "creater_id": 16,
+      "state": 0
+    },
+    {
+      "channel": {
+        "id": 1,
+        "type": 1,
+        "name": "SDCS",
+        "last_upate": "2016-11-30 02:03:34.0"
+      },
       "title": "WSN Pre",
       "content": "Google it!",
-      "due": "2015-04-11",
+      "due": "2015-04-11 00:00:00.0",
       "remark": "I have a dream.",
-      "id": 0,
+      "last_update": "2012-12-12 00:00:00.0",
+      "id": 16,
       "priority": 1,
       "type": 0,
       "creater_id": 16,
@@ -61,8 +81,10 @@ def send_request():
     {
       "title": "CC Lab",
       "content": "Buy a router.",
-      "due": "2015-04-11",
-      "id": 39,
+      "due": "2015-04-11 00:00:00.0",
+      "remark": "",
+      "last_update": "2012-12-12 00:00:00.0",
+      "id": 17,
       "priority": 1,
       "type": 1,
       "creater_id": 16,
@@ -71,8 +93,10 @@ def send_request():
     {
       "title": "Web Lab",
       "content": "Visit w3schools.",
-      "due": "2015-04-11",
-      "id": 40,
+      "due": "2015-04-11 00:00:00.0",
+      "remark": "",
+      "last_update": "2012-12-12 00:00:00.0",
+      "id": 18,
       "priority": 1,
       "type": 1,
       "creater_id": 16,
@@ -91,49 +115,76 @@ new reminder
 #### form url-encoded parameter
 
 - title
-- content
-- due (yyyy-mm-dd hh:mm:ss)
+- content (optional)
+- due (yyyy-mm-dd hh:mm:ss, optional)
 - priority: LOW=0, MED=1, HIGH=2
 - type: send in channel=0, personal=1
 - channel_id (needed if type=0)
 
-#### Python example
+#### jQuery example
 
-```python
-# Install the Python Requests library:
-# `pip install requests`
+```javascript
+// New Channel Reminder (POST http://api.sysu.space/api/reminder)
 
-import requests
+jQuery.ajax({
+    url: "http://api.sysu.space/api/reminder?" + jQuery.param({
+        "token": "3290ea5260335da58f5f221cd6302ace",
+    }),
+    type: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+    contentType: "application/x-www-form-urlencoded",
+    data: {
+        "channel_id": "1",
+        "title": "AI Project",
+        "content": "any problems @TA",
+        "due": "2015-4-11 12:00:00",
+        "priority": "3",
+        "type": "0",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
+```
 
+```javascript
+// New Personal Reminder (POST http://localhost:8080/api/reminder)
 
-def send_request():
-    # New Channel Reminder
-    # POST http://localhost:8080/api/reminder
-
-    try:
-        response = requests.post(
-            url="http://localhost:8080/api/reminder",
-            params={
-                "token": "3290ea5260335da58f5f221cd6302ace",
-            },
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
-            },
-            data={
-                "channel_id": "1",
-                "title": "AI Project",
-                "content": "any problems @TA",
-                "due": "2015-4-11 12:00:00",
-                "priority": "3",
-                "type": "0",
-            },
-        )
-        print('Response HTTP Status Code: {status_code}'.format(
-            status_code=response.status_code))
-        print('Response HTTP Response Body: {content}'.format(
-            content=response.content))
-    except requests.exceptions.RequestException:
-        print('HTTP Request failed')
+jQuery.ajax({
+    url: "http://localhost:8080/api/reminder?" + jQuery.param({
+        "token": "3290ea5260335da58f5f221cd6302ace",
+    }),
+    type: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+    },
+    contentType: "application/x-www-form-urlencoded",
+    data: {
+        "title": "Test Miao233",
+        "due": "2015-4-11 12:00:00",
+        "priority": "1",
+        "type": "1",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
 ```
 
 #### return type
@@ -153,6 +204,23 @@ def send_request():
     "id": 25,
     "priority": 3,
     "type": 0,
+    "creater_id": 16,
+    "state": 0
+  },
+  "ret": 0,
+  "msg": "ok."
+}
+```
+
+```json
+{
+  "reminder": {
+    "title": "Test Miao233",
+    "content": "",
+    "due": "2015-4-11 12:00:00",
+    "id": 39,
+    "priority": 1,
+    "type": 1,
     "creater_id": 16,
     "state": 0
   },
@@ -196,9 +264,9 @@ update reminder
 - remark (optional)
 - state: UNDO=0, COMPLETED=1 (optional)
 
-#### Python example
+#### jQuery example
 
-```python
+```javascript
 # Install the Python Requests library:
 # `pip install requests`
 
@@ -269,4 +337,48 @@ def send_request():
 
 delete reminder
 
-*to be done*
+#### jQuery example
+
+```javascript
+// Delete Reminder (DELETE http://localhost:8080/api/reminder/33)
+
+jQuery.ajax({
+    url: "http://localhost:8080/api/reminder/33?" + jQuery.param({
+        "token": "3290ea5260335da58f5f221cd6302ace",
+    }),
+    type: "DELETE",
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
+```
+
+#### return type
+
+```json
+{
+  "ret": 0,
+  "msg": "OK."
+}
+```
+
+```json
+{
+  "ret": 20,
+  "msg": "action fail."
+}
+```
+
+```json
+{
+  "ret": 11,
+  "msg": "permission deny."
+}
+```
