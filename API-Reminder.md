@@ -16,13 +16,16 @@ user's reminders sorted by last update
 #### jQuery example
 
 ```javascript
-// Get Reminders (GET http://localhost:8080/api/reminder)
+// Get Reminders (GET http://api.sysu.space/api/reminder)
 
 jQuery.ajax({
-    url: "http://localhost:8080/api/reminder",
+    url: "http://api.sysu.space/api/reminder",
     type: "GET",
     data: {
-        "token": "3290ea5260335da58f5f221cd6302ace",
+        "token": "22b1a163b07c80c6991eb2c5ce76627",
+    },
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
     },
 })
 .done(function(data, textStatus, jqXHR) {
@@ -41,70 +44,36 @@ jQuery.ajax({
 
 ```json
 {
+  "ret": 0,
+  "msg": "ok.",
   "reminders": [
     {
-      "channel": {
-        "id": 1,
-        "type": 1,
-        "name": "SDCS",
-        "last_upate": "2016-11-30 02:03:34.0"
-      },
-      "title": "AI Project",
-      "content": "any problems @TA",
+      "title": "Secret",
+      "content": "Lu Xiaoyu",
       "due": "2015-04-11 12:00:00.0",
-      "remark": "",
-      "last_update": "2016-11-30 12:06:05.0",
-      "id": 34,
-      "priority": 3,
-      "type": 0,
-      "creater_id": 16,
+      "last_update": "2016-12-08 03:46:33.0",
+      "id": 268,
+      "priority": 1,
+      "type": 1,
       "state": 0
     },
     {
+      "title": "nami",
+      "content": "123",
+      "due": "2015-04-11 12:00:00.0",
+      "last_update": "2016-12-08 03:46:33.0",
+      "id": 270,
+      "priority": 2,
+      "type": 1,
+      "state": 0,
       "channel": {
-        "id": 1,
+        "id": 168,
         "type": 1,
-        "name": "SDCS",
-        "last_upate": "2016-11-30 02:03:34.0"
-      },
-      "title": "WSN Pre",
-      "content": "Google it!",
-      "due": "2015-04-11 00:00:00.0",
-      "remark": "I have a dream.",
-      "last_update": "2012-12-12 00:00:00.0",
-      "id": 16,
-      "priority": 1,
-      "type": 0,
-      "creater_id": 16,
-      "state": 0
-    },
-    {
-      "title": "CC Lab",
-      "content": "Buy a router.",
-      "due": "2015-04-11 00:00:00.0",
-      "remark": "",
-      "last_update": "2012-12-12 00:00:00.0",
-      "id": 17,
-      "priority": 1,
-      "type": 1,
-      "creater_id": 16,
-      "state": 0
-    },
-    {
-      "title": "Web Lab",
-      "content": "Visit w3schools.",
-      "due": "2015-04-11 00:00:00.0",
-      "remark": "",
-      "last_update": "2012-12-12 00:00:00.0",
-      "id": 18,
-      "priority": 1,
-      "type": 1,
-      "creater_id": 16,
-      "state": 0
+        "name": "naminamiting",
+        "last_update": "2016-12-08 03:46:33.0"
+      }
     }
-  ],
-  "ret": 0,
-  "msg": "OK."
+  ]
 }
 ```
 
@@ -128,7 +97,7 @@ new reminder
 
 jQuery.ajax({
     url: "http://api.sysu.space/api/reminder?" + jQuery.param({
-        "token": "3290ea5260335da58f5f221cd6302ace",
+        "token": "22b1a163b07c80c6991eb2c5ce76627",
     }),
     type: "POST",
     headers: {
@@ -136,11 +105,11 @@ jQuery.ajax({
     },
     contentType: "application/x-www-form-urlencoded",
     data: {
-        "channel_id": "1",
-        "title": "AI Project",
-        "content": "any problems @TA",
+        "channel_id": "168",
+        "title": "nami",
+        "content": "123",
         "due": "2015-4-11 12:00:00",
-        "priority": "3",
+        "priority": "2",
         "type": "0",
     },
 })
@@ -157,11 +126,11 @@ jQuery.ajax({
 ```
 
 ```javascript
-// New Personal Reminder (POST http://localhost:8080/api/reminder)
+// New Personal Reminder (POST http://api.sysu.space/api/reminder)
 
 jQuery.ajax({
-    url: "http://localhost:8080/api/reminder?" + jQuery.param({
-        "token": "3290ea5260335da58f5f221cd6302ace",
+    url: "http://api.sysu.space/api/reminder?" + jQuery.param({
+        "token": "22b1a163b07c80c6991eb2c5ce76627",
     }),
     type: "POST",
     headers: {
@@ -169,7 +138,8 @@ jQuery.ajax({
     },
     contentType: "application/x-www-form-urlencoded",
     data: {
-        "title": "Test Miao233",
+        "title": "Secret",
+        "content": "Lu Xiaoyu",
         "due": "2015-4-11 12:00:00",
         "priority": "1",
         "type": "1",
@@ -191,55 +161,55 @@ jQuery.ajax({
 
 ```json
 {
-  "reminder": {
-    "channel": {
-      "id": 1,
-      "type": 1,
-      "name": "SDCS",
-      "last_upate": "2016-11-27 12:23:32.0"
-    },
-    "title": "AI Project",
-    "content": "any problems @TA",
-    "due": "2015-4-11 12:00:00",
-    "id": 25,
-    "priority": 3,
-    "type": 0,
-    "creater_id": 16,
-    "state": 0
-  },
   "ret": 0,
-  "msg": "ok."
+  "msg": "ok.",
+  "reminder": {
+    "title": "nami",
+    "content": "123",
+    "due": "2015-4-11 12:00:00",
+    "last_update": "2016-12-08 03:46:33",
+    "id": 270,
+    "priority": 2,
+    "type": 0,
+    "state": 0,
+    "channel": {
+      "id": 168,
+      "type": 1,
+      "name": "naminamiting",
+      "last_update": "2016-12-08 03:46:33"
+    }
+  }
 }
 ```
 
 ```json
 {
+  "ret": 0,
+  "msg": "ok.",
   "reminder": {
-    "title": "Test Miao233",
-    "content": "",
+    "title": "Secret",
+    "content": "Lu Xiaoyu",
     "due": "2015-4-11 12:00:00",
-    "id": 39,
+    "last_update": "2016-12-08 03:46:33",
+    "id": 268,
     "priority": 1,
     "type": 1,
-    "creater_id": 16,
     "state": 0
-  },
-  "ret": 0,
-  "msg": "ok."
+  }
 }
 ```
 
 ```json
 {
-  "ret": -1,
-  "msg": "channel id error."
+  "ret": 11,
+  "msg": "not your channel."
 }
 ```
 
 ```json
 {
   "ret": 3,
-  "msg": "parameter can not be empty."
+  "msg": "parameters error."
 }
 ```
 
@@ -261,12 +231,14 @@ update reminder
 - content (optional)
 - due (yyyy-mm-dd hh:mm:ss) (optional)
 - priority: LOW=0, MED=1, HIGH=2 (optional)
-- remark (optional)
+- remark (optional, only for channel reminder)
 - state: UNDO=0, COMPLETED=1 (optional)
 
-**If you are a creator of a public reminder, you can edit title, content, due and priority. Otherwise you can edit remark and state.**
+**If you are a creator of a channel reminder, you can edit title, content, due, priority, remark and state.**
 
-**If you are a creator of a private reminder, you can edit all field of your reminder.**
+**If you are a subscriber of a channel reminder, you can edit remark and state.**
+
+**If you are a creator of a personal reminder, you can edit all field of your reminder.**
 
 **Any editing of a reminder will update its and its channel's `last_update` field.**
 
@@ -341,28 +313,16 @@ jQuery.ajax({
 ```json
 {
   "ret": 0,
-  "msg": "OK."
+  "msg": "ok."
 }
 ```
 
-```json
-{
-  "ret": -1,
-  "msg": "reminder not found."
-}
-```
+**All invalid fields will be ignore without error.**
 
 ```json
 {
-  "ret": 20,
-  "msg": "action fail, mostly parameter error."
-}
-```
-
-```json
-{
-  "ret": 11,
-  "msg": "permission deny."
+  "ret": 3,
+  "msg": "url id invalid."
 }
 ```
 
@@ -398,14 +358,7 @@ jQuery.ajax({
 ```json
 {
   "ret": 0,
-  "msg": "OK."
-}
-```
-
-```json
-{
-  "ret": 20,
-  "msg": "action fail."
+  "msg": "ok."
 }
 ```
 

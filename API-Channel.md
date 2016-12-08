@@ -20,14 +20,14 @@ return all channel
 #### jQuery example
 
 ```javascript
-// Get Channels (GET http://localhost:8080/api/channel)
+// Get Channels (GET http://api.sysu.space/api/channel)
 
 jQuery.ajax({
-    url: "http://localhost:8080/api/channel",
+    url: "http://api.sysu.space/api/channel",
     type: "GET",
     data: {
-        "token": "3290ea5260335da58f5f221cd6302ace",
-        "type": "1",
+        "token": "22b1a163b07c80c6991eb2c5ce76627",
+        "type": "0",
     },
     headers: {
         "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
@@ -49,28 +49,52 @@ jQuery.ajax({
 
 ```json
 {
+  "ret": 0,
+  "msg": "ok.",
   "channels": [
     {
-      "id": 1,
-      "type": 1,
-      "name": "SDCS",
-      "last_upate": "2016-11-30 02:03:34.0"
+      "id": 166,
+      "type": 0,
+      "name": "naminamiting",
+      "last_update": "2016-12-08 03:17:41.0"
     },
     {
-      "id": 77,
-      "type": 1,
-      "name": "Travel to Chongqin",
-      "last_upate": "2016-11-28 00:00:00.0"
+      "id": 156,
+      "type": 0,
+      "name": "channels",
+      "last_update": "2016-12-03 03:29:44.0"
     },
     {
-      "id": 70,
-      "type": 1,
-      "name": "HAHAHAH",
-      "last_upate": "2016-11-27 05:23:46.0"
+      "id": 157,
+      "type": 0,
+      "name": "Cieo,test",
+      "last_update": "2016-12-03 03:29:44.0"
+    },
+    {
+      "id": 162,
+      "type": 0,
+      "name": "ChannelTest",
+      "last_update": "2016-12-03 03:29:44.0"
+    },
+    {
+      "id": 79,
+      "type": 0,
+      "name": "I Have Money!",
+      "last_update": "2016-11-28 09:46:12.0"
+    },
+    {
+      "id": 81,
+      "type": 0,
+      "name": "AI",
+      "last_update": "2016-11-28 09:46:12.0"
+    },
+    {
+      "id": 76,
+      "type": 0,
+      "name": "hello world",
+      "last_update": "2016-11-27 10:30:38.0"
     }
-  ],
-  "ret": 0,
-  "msg": "ok."
+  ]
 }
 ```
 
@@ -85,11 +109,11 @@ new channel
 #### jQuery example
 
 ```javascript
-// New Channel (POST http://localhost:8080/api/channel)
+// New Channel (POST http://api.sysu.space/api/channel)
 
 jQuery.ajax({
-    url: "http://localhost:8080/api/channel?" + jQuery.param({
-        "token": "3290ea5260335da58f5f221cd6302ace",
+    url: "http://api.sysu.space/api/channel?" + jQuery.param({
+        "token": "22b1a163b07c80c6991eb2c5ce76627",
     }),
     type: "POST",
     headers: {
@@ -97,7 +121,7 @@ jQuery.ajax({
     },
     contentType: "application/x-www-form-urlencoded",
     data: {
-        "name": "HAHAHAH",
+        "name": "naminamiting",
     },
 })
 .done(function(data, textStatus, jqXHR) {
@@ -116,20 +140,21 @@ jQuery.ajax({
 
 ```json
 {
-    "ret":1,
-    "msg":"channel name has benn used."
+  "ret": 1,
+  "msg": "channel name duplicated error."
 }
 ```
 
 ```json
 {
-    "channel": {
-        "id": 62,
-        "type": 1,
-        "last_upate": "2016-11-27 05:23:46"
-    },
-    "ret": 0,
-    "msg": "ok"
+  "ret": 0,
+  "msg": "ok.",
+  "channel": {
+    "id": 166,
+    "type": 1,
+    "name": "naminamiting",
+    "last_update": "2016-12-08 03:17:41"
+  }
 }
 ```
 
@@ -184,13 +209,20 @@ jQuery.ajax({
 ```json
 {
   "ret": 20,
-  "msg": "fail"
+  "msg": "join channel fail."
+}
+```
+
+```json
+{
+  "ret": 20,
+  "msg": "exit channel fail."
 }
 ```
 
 ```json
 {
   "ret": 0,
-  "msg": "ok"
+  "msg": "ok."
 }
 ```

@@ -98,13 +98,13 @@ jQuery.ajax({
 
 ```json
 {
-  "token": "1ae6b0279352be65bb1b41b1ebe85e20",
-  "user": {
-    "id": 16,
-    "username": "terry"
-  },
   "ret": 0,
-  "msg": "ok"
+  "msg": "ok.",
+  "user": {
+    "id": 63,
+    "username": "terryc",
+    "token": "22b12a163b07c80c6991eb2c5ce76627"
+  }
 }
 ```
 
