@@ -13,7 +13,7 @@ This API need token otherwise it will return token invalid error.
 
 return all channel
 
-#### optional url parameter
+#### url parameter
 
 - type: UNSUBSCRIBE = 0, CREATER = 1, SUBSCRIBE = 2
 
