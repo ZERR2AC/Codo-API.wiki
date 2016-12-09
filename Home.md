@@ -16,7 +16,7 @@ Please visit [README](https://github.com/ZERR2AC/README)
   "msg": "ok.",
   "user": {
     "id": 63,
-    "expiryTime": 10,
+    "expiry_time": 10,
     "username": "terry",
     "token": "e691b41e76d76c1a98bb963ff63659"
   }
