@@ -64,6 +64,7 @@ For user login.
 
 - username
 - password
+- expiry_time(optional, in second)
 
 #### jQuery example
 
