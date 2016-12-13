@@ -164,7 +164,67 @@ jQuery.ajax({
 
 return all users in the channel
 
-*to be done*
+#### jQuery example
+
+```javascript
+// New Channel (GET https://api.sysu.space/api/channel/168)
+
+jQuery.ajax({
+    url: "https://api.sysu.space/api/channel/168",
+    type: "GET",
+    data: {
+        "token": "fc2720696af9f4478564adab92146017",
+    },
+})
+.done(function(data, textStatus, jqXHR) {
+    console.log("HTTP Request Succeeded: " + jqXHR.status);
+    console.log(data);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+    console.log("HTTP Request Failed");
+})
+.always(function() {
+    /* ... */
+});
+```
+
+#### return type
+
+```json
+{
+  "ret": 0,
+  "msg": "ok.",
+  "users": [
+    {
+      "id": 63,
+      "expiry_time": 0,
+      "username": "terry"
+    },
+    {
+      "id": 68,
+      "expiry_time": 0,
+      "username": "wodexiaohao"
+    }
+  ],
+  "user": {
+    "id": 63,
+    "expiry_time": 278732,
+    "username": "terry"
+  }
+}
+```
+
+```json
+{
+  "ret": 11,
+  "msg": "permission deny.",
+  "user": {
+    "id": 63,
+    "expiry_time": 278746,
+    "username": "terry"
+  }
+}
+```
 
 ### POST
 
